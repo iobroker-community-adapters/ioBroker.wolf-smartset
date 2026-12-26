@@ -14,7 +14,7 @@ const BUNDLEID_DEFAULT = 1000;
 
 // wait longer after each failed initialization to avoid that Wolf blocks our public IP
 const RESTART_DELAY_START = 60 * 1000; // 1 minute
-const RESTART_DELAY_MAX = 24 * 60 * 60 * 1000; // 24 hours
+const RESTART_DELAY_MAX = 2 * 60 * 60 * 1000; // 2 hours
 const RESTART_DELAY_FACTOR = 4;
 
 let ParamObjList = [];
