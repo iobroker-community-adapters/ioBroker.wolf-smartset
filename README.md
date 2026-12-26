@@ -127,6 +127,7 @@ API Profiling allows you to track the Wolf Smartset API usage of the adapter. if
 -->
 ### **WORK IN PROGRESS**
 - (GermanBluefox) Added a clear error message if the login fails because new Wolf Smartset terms of use must be accepted (#615)
+- (GermanBluefox) Increased the delay after each failed login (1 min up to 24 h) to avoid that Wolf blocks the public IP (#516)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now

@@ -12,6 +12,11 @@ const timeoutHandler = [];
 const BUNDLEID_FULL = 0;
 const BUNDLEID_DEFAULT = 1000;
 
+// wait longer after each failed initialization to avoid that Wolf blocks our public IP
+const RESTART_DELAY_START = 60 * 1000; // 1 minute
+const RESTART_DELAY_MAX = 24 * 60 * 60 * 1000; // 24 hours
+const RESTART_DELAY_FACTOR = 4;
+
 let ParamObjList = [];
 //const objects = {};
 
@@ -27,6 +32,8 @@ class WolfSmartsetAdapter extends utils.Adapter {
     ValueIdListShortCycle;
     BundleIdLongCycle;
     ValueIdListLongCycle;
+    restartDelay = RESTART_DELAY_START;
+    unloaded = false;
     /**
      * @param [options] - adapter options
      */
@@ -506,6 +513,14 @@ class WolfSmartsetAdapter extends utils.Adapter {
      * @param pollCycle - 'short or 'long'
      */
     async _PollValueList(pollCycle) {
+        // login got lost and could not be renewed: let the main loop do the login with increasing delays
+        if (!this.wss || !this.wss.isLoggedIn()) {
+            if (!timeoutHandler['restartTimeout']) {
+                await this._mainloop(null);
+            }
+            return;
+        }
+
         try {
             const recValList = await this.wss.getValList(
                 this.device.GatewayId,
@@ -531,6 +546,11 @@ class WolfSmartsetAdapter extends utils.Adapter {
         timeoutHandler['shortPollTimeout'] && clearTimeout(timeoutHandler['shortPollTimeout']);
 
         await this._PollValueList('short');
+
+        // re-initialization failed: polling is started again by the main loop
+        if (this.unloaded || timeoutHandler['restartTimeout']) {
+            return;
+        }
 
         this.onlinePoll++;
         if (this.onlinePoll > 4) {
@@ -575,6 +595,11 @@ class WolfSmartsetAdapter extends utils.Adapter {
         timeoutHandler['longPollTimeout'] && clearTimeout(timeoutHandler['longPollTimeout']);
 
         await this._PollValueList('long');
+
+        // re-initialization failed: polling is started again by the main loop
+        if (this.unloaded || timeoutHandler['restartTimeout']) {
+            return;
+        }
 
         timeoutHandler['longPollTimeout'] = setTimeout(
             () => {
@@ -621,7 +646,13 @@ class WolfSmartsetAdapter extends utils.Adapter {
      * @param myPublicIp - my current public IP or null if unknown
      */
     async _mainloop(myPublicIp) {
+        // do not login again if the adapter was stopped in the meantime
+        if (this.unloaded) {
+            return;
+        }
+
         timeoutHandler['restartTimeout'] && clearTimeout(timeoutHandler['restartTimeout']);
+        timeoutHandler['restartTimeout'] = null;
         timeoutHandler['shortPollTimeout'] && clearTimeout(timeoutHandler['shortPollTimeout']);
         timeoutHandler['longPollTimeout'] && clearTimeout(timeoutHandler['longPollTimeout']);
 
@@ -661,6 +692,7 @@ class WolfSmartsetAdapter extends utils.Adapter {
 
             // set adapter to 'connected'
             this.setState('info.connection', { val: true, ack: true });
+            this.restartDelay = RESTART_DELAY_START;
 
             if (ParamObjList) {
                 await this._CreateObjects(ParamObjList);
@@ -678,10 +710,17 @@ class WolfSmartsetAdapter extends utils.Adapter {
         } catch (error) {
             this.setState('info.connection', { val: false, ack: true });
             this.log.warn(error);
-            this.log.warn('Trying again in 60 sec...');
-            timeoutHandler['restartTimeout'] = setTimeout(async () => {
+
+            // do not try again before the next login is allowed
+            const loginRetryDelay = this.wss ? this.wss.getLoginRetryDelay() : 0;
+            const delay = loginRetryDelay > this.restartDelay ? loginRetryDelay + 1000 : this.restartDelay;
+            this.restartDelay = Math.min(this.restartDelay * RESTART_DELAY_FACTOR, RESTART_DELAY_MAX);
+
+            this.log.warn(`Trying again in ${Math.round(delay / 1000)} sec...`);
+            timeoutHandler['restartTimeout'] && clearTimeout(timeoutHandler['restartTimeout']);
+            timeoutHandler['restartTimeout'] = setTimeout(() => {
                 this._mainloop(null);
-            }, 60000);
+            }, delay);
         }
 
         this.subscribeStates('*');
@@ -838,6 +877,7 @@ class WolfSmartsetAdapter extends utils.Adapter {
      * @param callback - callback function
      */
     onUnload(callback) {
+        this.unloaded = true;
         try {
             timeoutHandler['shortPollTimeout'] && clearTimeout(timeoutHandler['shortPollTimeout']);
             timeoutHandler['longPollTimeout'] && clearTimeout(timeoutHandler['longPollTimeout']);
