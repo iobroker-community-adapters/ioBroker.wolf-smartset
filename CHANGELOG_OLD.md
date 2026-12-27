@@ -1,4 +1,16 @@
 # Older Changelogs
+## 2.0.0 (2025-04-02)
+- (flingo64) BREAKING CHANGE: Please reenter your login credentials.
+- (mcm1957) Adapter requires node.js 20, js-controller 6 and admin 7 now.
+- (flingo64) A general code cleanup and partial rewrite has been done.
+- (flingo64) Trigger re-initalization has been added, if api returns an error (server might be down temporarily).
+- (flingo64) Expert login and periodic re-login have been added (#242).
+- (flingo64) Support for level 3 objects `time programs` / `party mode` / `vacation mode` has been added.
+- (flingo64) Request UserInfo from Wolf server, check whether adapter instance's poll interval meets requirements (60 sec) added.
+- (flingo64) ParameterId lists for each Wolf BundleId created and show `BundleIds` for each channel added
+- (flingo64) Support for two sepearate poll cycles to avoid server abuse reactions has been added. 
+- (flingo64) Switched AdminUI to `jsconConfig`.
+
 ## 2.0.0-internal
 - (flingo64) further internal changes omitted from news section due to size limitations
   - Demystified (decoded) API constants (array _021a[])

@@ -125,7 +125,7 @@ API Profiling allows you to track the Wolf Smartset API usage of the adapter. if
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 3.0.0 (2026-12-27)
 - (GermanBluefox) Access tokens and login codes are no longer written to the log
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
@@ -152,18 +152,6 @@ API Profiling allows you to track the Wolf Smartset API usage of the adapter. if
 - (flingo64) Bugfix: fixed various typos in Readme and translations
 - (flingo64) Bugfix: Fixed an AdminUI issue (#450 - 'No device selected') when the device information contained line break (e.g. in ContactInformation, Description or Comment )
 - (flingo64) Enhancement for AdminUI: support for more than one device in list of devices returned from Wolf Smartset server
-
-### 2.0.0 (2025-04-02)
-- (flingo64) BREAKING CHANGE: Please reenter your login credentials.
-- (mcm1957) Adapter requires node.js 20, js-controller 6 and admin 7 now.
-- (flingo64) A general code cleanup and partial rewrite has been done.
-- (flingo64) Trigger re-initalization has been added, if api returns an error (server might be down temporarily).
-- (flingo64) Expert login and periodic re-login have been added (#242).
-- (flingo64) Support for level 3 objects `time programs` / `party mode` / `vacation mode` has been added.
-- (flingo64) Request UserInfo from Wolf server, check whether adapter instance's poll interval meets requirements (60 sec) added.
-- (flingo64) ParameterId lists for each Wolf BundleId created and show `BundleIds` for each channel added
-- (flingo64) Support for two sepearate poll cycles to avoid server abuse reactions has been added. 
-- (flingo64) Switched AdminUI to `jsconConfig`.
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

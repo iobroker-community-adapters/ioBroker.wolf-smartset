@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "wolf-smartset",
-    "version": "2.1.2",
+    "version": "3.0.0",
     "news": {
+      "3.0.0": {
+        "en": "Access tokens and login codes are no longer written to the log\nAdapter requires js-controller >= 7.2.5 now\nAdapter requires admin >= 8.3.5 now\nAdded a clear error message if the login fails because new Wolf Smartset terms of use must be accepted (#615)\nIncreased the delay after each failed login (1 min up to 2 h) to avoid that Wolf blocks the public IP (#516)\nAdapter requires node.js >= 22.19.0 now\nDependencies have been updated.",
+        "de": "Zugriffstoken und Login-Codes stehen nicht mehr im Log\nAdapter benötigt jetzt js-controller >= 7.2.5\nAdapter benötigt jetzt Admin >= 8.3.5\nKlare Fehlermeldung hinzugefügt, wenn die Anmeldung fehlschlägt, weil neue Nutzungsbedingungen von Wolf Smartset akzeptiert werden müssen (#615)\nDie Wartezeit nach jeder fehlgeschlagenen Anmeldung steigt jetzt (1 min bis 2 h), damit Wolf die öffentliche IP nicht sperrt (#516)\nAdapter benötigt jetzt node.js >= 22.19.0\nAbhängigkeiten wurden aktualisiert.",
+        "ru": "Токены доступа и коды входа больше не записываются в журнал\nТеперь для адаптера требуется js-контроллер >= 7.2.5\nДля адаптера теперь требуется администратор >= 8.3.5\nДобавлено четкое сообщение об ошибке в случае неудачного входа в систему из-за необходимости принятия новых условий использования Wolf Smartset (#615)\nУвеличена задержка после каждого неудачного входа в систему (от 1 минуты до 2 часов), чтобы Wolf не блокировал публичный IP-адрес (#516)\nТеперь для адаптера требуется файл node.js >= 22.19.0\nЗависимости обновлены.",
+        "pt": "Tokens e códigos de acesso não são mais gravados no log\nAgora o adaptador exige js-controller >= 7.2.5\nAgora o adaptador exige admin >= 8.3.5\nAdicionada uma mensagem de erro clara se o login falhar porque os novos termos de uso do Wolf Smartset precisam ser aceitos (#615)\nAumentou o atraso após cada falha de login (1 min até 2 h) para evitar que Wolf bloqueie o IP público (#516)\nO adaptador exige node.js >= 22.19.0\nAs dependências foram atualizadas.",
+        "nl": "Toegangstokens en inlogcodes worden niet langer naar het logboek geschreven\nVoor de adapter is nu een js-controller >= 7.2.5 vereist\nAdapter vereist nu admin >= 8.3.5\nEen duidelijke foutmelding toegevoegd als het inloggen mislukt omdat de nieuwe gebruiksvoorwaarden van Wolf Smartset moeten worden geaccepteerd (#615)\nDe vertraging na elke mislukte aanmelding is verlengd (1 minuut tot 2 uur) om te voorkomen dat Wolf het openbare IP-adres blokkeert (#516)\nVoor de adapter is nu node.js >= 22.19.0 nodig\nDe afhankelijkheden zijn bijgewerkt.",
+        "fr": "Les jetons d'accès et les codes de connexion ne sont plus inscrits dans le journal\nAdapter nécessite JS-Controller >= 7.2.5\nAdapter nécessite admin >= 8.3.5\nAjout d'un message d'erreur en cas d'échec de connexion car il faut accepter les nouvelles CGU de Wolf Smartset (#615)\nDélai augmenté après chaque échec de connexion (1 min à 2 h) pour éviter que Wolf bloque l'IP publique (#516)\nAdapter nécessite node.js >= 22.19.0\nLes dépendances ont été mises à jour.",
+        "it": "I token e i codici di accesso non sono più scritti nel log\nAdapter richiede js-controller >= 7.2.5 ora\nAdapter richiede admin >= 8.3.5 ora\nAggiunto un chiaro errore se l'accesso non va a causa dei nuovi termini d'uso di Wolf Smartset (#615)\nMaggiore ritardo dopo ogni login fallito (da 1 min a 2 h) per evitare che Wolf blocchi l'IP pubblico (#516)\nAdapter richiede node.js >= 22.19.0 ora\nLe dipendenze sono aggiornate.",
+        "es": "Los códigos de acceso y de inicio de sesión ya no se escriben en el registro\nEl adaptador ahora requiere js-controller >= 7.2.5\nEl adaptador necesita admin >= 8.3.5 ahora\nSe ha añadido un mensaje de error claro si no se inicia sesión porque hay que aceptar las nuevas condiciones de uso de Wolf Smartset (#615)\nAumentó el retraso por cada inicio de sesión fallido (de 1 minuto a 2 h) para evitar que Wolf bloqueara la IP pública (#516)\nEl adaptador ahora necesita node.js >= 22.19.0\nSe actualizaron las dependencias.",
+        "pl": "Tokeny dostępu i kody logowania nie są już zapisywane w dzienniku\nAdapter wymaga teraz js-controller >= 7.2.5\nAdapter wymaga administratora >= 8.3.5 teraz\nDodano wyraźny komunikat o błędzie, jeśli logowanie się nie powiedzie, ponieważ nowe warunki użytkowania Wolf Smartset muszą zostać zaakceptowane (#615)\nZwiększono opóźnienie po każdym nieudanym logowaniu (1 min do 2 h), aby uniknąć zablokowania publicznego adresu IP Wolf (#516)\nAdapter wymaga teraz node.js >= 22.19.0\nZależności zostały zaktualizowane.",
+        "uk": "Токени доступу та коди входу більше не записуються в журнал\nАдаптер вимагає js-контролера >= 7.2.5 зараз\nАдаптер вимагає адміністратора >= 8.3.5 зараз\nДодано чітке повідомлення про помилку, якщо вхід не вдається, оскільки нові умови використання Wolf Smartset повинні бути прийняті (#615)\nЗбільшено затримку після кожного невдалого входу (1 хв до 2 ч), щоб уникнути блокування публічного IP (#516) Wolf\nАдаптер вимагає node.js >= 22.19.0 зараз\nЗалежності були оновлені.",
+        "zh-cn": "访问令牌和登录代码不再写入日志\n适配器现在需要 js-controller >= 7.2.5\n适配器现在需要管理员 >= 8.3.5\n如果由于必须接受新的 Wolf Smartset 使用条款而导致登录失败，则添加了明确的错误消息 (#615)\n增加了每次登录失败后的延迟（1 分钟至 2 小时）以避免 Wolf 封锁公共 IP (#516)\n适配器现在需要 node.js >= 22.19.0\n依赖关系已更新。"
+      },
       "2.1.2": {
         "en": "Adapter requires admin 7.6.17 now.\nDependencies have been updated.",
         "de": "Adapter benötigt jetzt Admin 7.6.17.\nAbhängigkeiten wurden aktualisiert.",
@@ -80,19 +93,6 @@
         "pl": "Bugfix for issues # 281, # 329, # 365, # 406: joBroker object limits min / max use Wolf Smartset Min / MaxValueCondition if available, other use Min / MaxValue now.\nDodano kilka komentarzy do Wolf Smartset ControlTypes\nZmodyfikowana błędna nazwa zmiennej do 'SubMenuEntry'\nDodaj NamePrefix, jeśli istnieje, do nazw obiektów (np. 'A1:', 'WP001:') dla lepszej identyfikacji parametrów\nAdapter został dostosowany do @ iobroker / eslint- config i eslint 9.x.\nZaktualizowano zależności",
         "uk": "Виправлення помилок для питань #281, #329, #365, #406: ioBroker межі об'єктів min/max використання Wolf Smartset Min/MaxValueCondition, якщо це можливо, інакше використовуйте Min/MaxValue зараз.\nДодано деякі коментарі на Wolf Smartset ControlTypes\nМодифіковане ім'я пропущених змінних імен до 'SubMenuEntry'\nДодати ім'яПрефікс, якщо існує, для імен об'єктів (наприклад, 'A1: ', 'WP001: ') для визначення кращого параметра\nАдаптер був адаптований до @iobroker/eslint-config та eslint 9.x.\nЗалежність було оновлено",
         "zh-cn": "281,#329,#365,#406期的bugfix:ioBroker对象限制 min/max 如果可用的话使用Wolf Smartset Min/MaxValue Content,否则现在使用Min/MaxValue.\n添加一些关于 Wolf Smartset 控制模式的评论\n修改错误的可变名称为“ SubMenu Entry ”\n添加名称前缀, 如果存在的话, 用于对象名称( 例如“ A1: ” , “ WP001: ” ) , 以更好地识别参数\n适配器已改编为@iobroduc/eslint-config和eslint 9.x.\n依赖关系已更新"
-      },
-      "1.2.3": {
-        "en": "Dependencies have been updated",
-        "de": "Abhängigkeiten wurden aktualisiert",
-        "ru": "Зависимость обновлена",
-        "pt": "As dependências foram atualizadas",
-        "nl": "Afhankelijkheden zijn bijgewerkt",
-        "fr": "Les dépendances ont été actualisées",
-        "it": "Le dipendenze sono state aggiornate",
-        "es": "Se han actualizado las dependencias",
-        "pl": "Zaktualizowano zależności",
-        "uk": "Залежність було оновлено",
-        "zh-cn": "依赖关系已更新"
       }
     },
     "titleLang": {
