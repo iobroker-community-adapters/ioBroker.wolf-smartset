@@ -126,6 +126,7 @@ API Profiling allows you to track the Wolf Smartset API usage of the adapter. if
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (GermanBluefox) Access tokens and login codes are no longer written to the log
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (GermanBluefox) Added a clear error message if the login fails because new Wolf Smartset terms of use must be accepted (#615)
