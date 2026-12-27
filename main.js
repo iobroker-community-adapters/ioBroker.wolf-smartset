@@ -295,7 +295,8 @@ class WolfSmartsetAdapter extends utils.Adapter {
 
             //  if this is a new object, create it first
             const fullId = `${this.namespace}.${id}`;
-            if (typeof oldInstanceObjects[`${fullId}`] == 'undefined') {
+            const oldInstanceObject = oldInstanceObjects[fullId];
+            if (!oldInstanceObject) {
                 // create object w/ minimum set of attributes
                 this.setObjectNotExists(id, {
                     type: 'state',
@@ -308,8 +309,8 @@ class WolfSmartsetAdapter extends utils.Adapter {
                     },
                     native: {},
                 });
-            } else {
-                oldInstanceObjects[fullId].common.desc = 'active';
+            } else if (oldInstanceObject.common) {
+                oldInstanceObject.common.desc = 'active';
             }
 
             // set all attributes for object
@@ -330,13 +331,15 @@ class WolfSmartsetAdapter extends utils.Adapter {
         // 3.: mark obsoleted objects
         for (const fullId in oldInstanceObjects) {
             let re = new RegExp(String.raw`^${this.namespace}.info`, 'g');
+            const oldInstanceObject = oldInstanceObjects[fullId];
             if (
                 !fullId.match(re) &&
-                typeof oldInstanceObjects[fullId].common != 'undefined' &&
-                typeof oldInstanceObjects[fullId].common.desc == 'undefined'
+                oldInstanceObject &&
+                oldInstanceObject.common &&
+                typeof oldInstanceObject.common.desc == 'undefined'
             ) {
-                oldInstanceObjects[fullId].common.desc = 'obsoleted';
-                this.extendObject(fullId, oldInstanceObjects[fullId]);
+                oldInstanceObject.common.desc = 'obsoleted';
+                this.extendObject(fullId, oldInstanceObject);
             }
         }
 
@@ -632,8 +635,9 @@ class WolfSmartsetAdapter extends utils.Adapter {
 
             if (findParamObj) {
                 for (const key in this.objects) {
-                    if (this.objects[key].native && this.objects[key].native.ParameterId === findParamObj.ParameterId) {
-                        this._setStatesWithDiffTypes(this.objects[key].native.ControlType, key, recVal.Value);
+                    const native = this.objects[key]?.native;
+                    if (native && native['ParameterId'] === findParamObj.ParameterId) {
+                        this._setStatesWithDiffTypes(native['ControlType'], key, recVal.Value);
                     }
                 }
             }
