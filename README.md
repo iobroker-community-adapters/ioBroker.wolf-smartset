@@ -126,6 +126,8 @@ API Profiling allows you to track the Wolf Smartset API usage of the adapter. if
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
 - (GermanBluefox) Added a clear error message if the login fails because new Wolf Smartset terms of use must be accepted (#615)
 - (GermanBluefox) Increased the delay after each failed login (1 min up to 2 h) to avoid that Wolf blocks the public IP (#516)
 - (copilot) Adapter requires node.js >= 22.19.0 now
@@ -169,7 +171,7 @@ API Profiling allows you to track the Wolf Smartset API usage of the adapter. if
 ## License
 MIT License
 
-Copyright (c) 2024-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>
+Copyright (c) 2024-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2021-2023 MeisterTR <meistertr.smarthome@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
