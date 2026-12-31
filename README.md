@@ -121,6 +121,9 @@ API Profiling allows you to track the Wolf Smartset API usage of the adapter. if
 		- poll_resp_num_params: the number of parameters values returned from the server (returned parameters may or may not have an associated value)
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
